@@ -14,6 +14,12 @@ import yblk.cold_weapons.registry.ModItems;
 
 @Mod.EventBusSubscriber(modid = ColdWeapons.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
+    // Four baked positions cycle once every four game ticks.
+    private static float spinFrame(net.minecraft.client.multiplayer.ClientLevel level) {
+        if (level == null) level = net.minecraft.client.Minecraft.getInstance().level;
+        return level == null ? .25F : ((level.getGameTime() & 3L) + 1L) * .25F;
+    }
+
     private ClientSetup() {
     }
 
@@ -22,10 +28,11 @@ public final class ClientSetup {
         event.enqueueWork(() -> {
             ResourceLocation spinning = new ResourceLocation(ColdWeapons.MODID, "spinning");
             ItemProperties.register(ModItems.MECH_SAW.get(), spinning, (stack, level, entity, seed) ->
-                    entity != null && entity.isUsingItem() && entity.getUseItem() == stack
-                            && ToolCharge.get(stack) > 0.0D ? 1.0F : 0.0F);
+                    entity != null && MechSawClientExtensions.active(entity, entity.getUsedItemHand())
+                            && (entity.getItemInHand(entity.getUsedItemHand()) == stack || entity.getUseItem() == stack)
+                            && ToolCharge.get(stack) > 0.0D ? spinFrame(level) : 0.0F);
             ItemProperties.register(ModItems.SAWSWORD.get(), spinning, (stack, level, entity, seed) ->
-                    ToolCharge.isRunning(stack) && ToolCharge.get(stack) > 0.0D ? 1.0F : 0.0F);
+                    ToolCharge.isRunning(stack) && ToolCharge.get(stack) > 0.0D ? spinFrame(level) : 0.0F);
             ItemProperties.register(ModItems.WOOD_SHIELD.get(), new ResourceLocation("blocking"),
                     (stack, level, entity, seed) ->
                             entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);

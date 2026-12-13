@@ -78,7 +78,8 @@
 		},
 		"gui": {
 			"rotation": [0, 0, -45],
-			"translation": [0, -0.25, 0]
+			"translation": [-0.5303, -0.8839, 0],
+			"scale": [1.0, 1.0, 1.0]
 		},
 		"head": {
 			"translation": [0, 14.5, 0]

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5 — Minecraft 1.20.1 Forge
+
+- Resized the cleaver, screwdriver and bottle in both hands. Adjusted 25 inventory models to fit their slots.
+- The chainsaw sword and circular saw now cycle through four blade positions while powered. Both stay still when switched off.
+- Reworked the circular saw's start and shutdown sounds. Switching tools no longer cuts off the shutdown sound.
+- Fixed the saw user's arms briefly dropping when the server updates the charge.
+
 ## 1.4 — Minecraft 1.20.1 Forge
 
 Everything since 1.3.

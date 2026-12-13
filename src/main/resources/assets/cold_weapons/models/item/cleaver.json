@@ -36,18 +36,22 @@
 	],
 	"display": {
 		"thirdperson_righthand": {
-			"translation": [0, 5, 0]
+			"translation": [0.0, 7.4, 0.0],
+			"scale": [1.48, 1.48, 1.48]
 		},
 		"thirdperson_lefthand": {
-			"translation": [0, 5, 0]
+			"translation": [0.0, 7.4, 0.0],
+			"scale": [1.48, 1.48, 1.48]
 		},
 		"firstperson_righthand": {
 			"rotation": [-15, 0, 0],
-			"translation": [0, 7, 1]
+			"translation": [0.0, 10.36, 1.48],
+			"scale": [1.48, 1.48, 1.48]
 		},
 		"firstperson_lefthand": {
 			"rotation": [-15, 0, 0],
-			"translation": [0, 7, 1]
+			"translation": [0.0, 10.36, 1.48],
+			"scale": [1.48, 1.48, 1.48]
 		},
 		"ground": {
 			"rotation": [0, 0, 90],
@@ -55,8 +59,8 @@
 		},
 		"gui": {
 			"rotation": [-90, -45, -90],
-			"translation": [5, 4.25, 0],
-			"scale": [1.91406, 1.91406, 1.91406]
+			"translation": [3.7452, 4.1896, 0],
+			"scale": [1.79544, 1.79544, 1.79544]
 		},
 		"fixed": {
 			"rotation": [-90, 39.25, 90],

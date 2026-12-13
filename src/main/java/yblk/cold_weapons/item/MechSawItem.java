@@ -51,6 +51,11 @@ public class MechSawItem extends ChargedToolItem {
 
     /** Charge and durability change while the blade is spinning. That is not a new item. */
     @Override
+    public boolean canContinueUsing(ItemStack oldStack, ItemStack newStack) {
+        return oldStack.is(this) && newStack.is(this) && ToolCharge.get(newStack) > 0;
+    }
+
+    @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || oldStack.getItem() != newStack.getItem();
     }

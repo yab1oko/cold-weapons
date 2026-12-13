@@ -105,18 +105,15 @@ public final class ToolUseSounds {
                 cut(idle);
                 idle = null;
             }
+            cut(end);
+            end = null;
             if (mode == Mode.CIRCULAR) {
-                end = play(player, ModSounds.CIRCULAR_END.get(), 0.55F);
-            } else {
-                cut(end);
-                end = null;
+                end = play(player, ModSounds.CIRCULAR_END.get(), 0.68F);
             }
             mode = next;
             if (next == Mode.NONE) {
                 return;
             }
-            cut(end);
-            end = null;
             SoundEvent startEvent = next == Mode.CIRCULAR
                     ? ModSounds.CIRCULAR_START.get()
                     : ModSounds.SAWSWORD_START.get();

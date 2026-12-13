@@ -17,9 +17,16 @@ public final class MechSawClientExtensions implements IClientItemExtensions {
     private MechSawClientExtensions() {
     }
 
+    // A charge sync can replace the stack in the slot a frame before useItem changes.
+    static boolean active(LivingEntity entity, InteractionHand hand) {
+        return entity != null && entity.isUsingItem() && entity.getUsedItemHand() == hand
+                && entity.getUseItem().getItem() instanceof yblk.cold_weapons.item.MechSawItem
+                && entity.getItemInHand(hand).is(entity.getUseItem().getItem());
+    }
+
     @Override
     public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
-        if (entity.isUsingItem() && entity.getUseItem() == stack) {
+        if (active(entity, hand)) {
             return HumanoidModel.ArmPose.CROSSBOW_HOLD;
         }
         return HumanoidModel.ArmPose.ITEM;
@@ -29,7 +36,8 @@ public final class MechSawClientExtensions implements IClientItemExtensions {
     public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm,
                                            ItemStack itemInHand, float partialTick, float equipProcess,
                                            float swingProcess) {
-        if (!player.isUsingItem() || player.getUseItem() != itemInHand) {
+        InteractionHand hand = player.getMainArm() == arm ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+        if (!active(player, hand)) {
             return false;
         }
         // Mild adjustment from the default item hold: a bit lower, a bit straighter.
